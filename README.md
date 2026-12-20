@@ -1,129 +1,190 @@
 # Industrial Predictive Maintenance & Failure Analysis
 
-A portfolio project that demonstrates data preparation, exploratory analysis, machine learning, model evaluation, SQL analytics, and an interactive dashboard for industrial sensor data.
+## Overview
 
-> **Data note:** The included generator creates synthetic demonstration data so the project runs without downloading a dataset. Results on synthetic data are for demonstrating the workflow only and must not be presented as real-world performance. For a stronger portfolio, replace it with a documented public predictive-maintenance dataset and rerun the pipeline.
+Industrial Predictive Maintenance is a machine learning project designed to demonstrate how industrial sensor data can be used to identify potential machine failures.
 
-## Features
+The project includes data generation, preprocessing, exploratory analysis, model training, performance evaluation, SQL analytics, and an interactive Streamlit dashboard.
 
-- Generate a reproducible sensor dataset (temperature, vibration, rotational speed, tool wear, operating type, and failure label).
-- Clean and validate data with Pandas.
-- Train a scikit-learn classification pipeline.
-- Evaluate using precision, recall, F1-score, ROC-AUC, confusion matrix, and a classification report.
-- Save the trained model and evaluation outputs.
-- Explore sensor patterns and model predictions in a Streamlit dashboard.
-- Includes SQL schema and example analytics queries.
+**Important:** The current implementation uses synthetic demonstration data. Model results are not evidence of real-world industrial performance.
 
-## Project structure
+## Key Features
+
+- Reproducible industrial sensor data generation.
+- Data cleaning and preprocessing using Pandas.
+- Machine failure classification using Random Forest.
+- Automated model evaluation.
+- Precision, Recall, F1-score and ROC-AUC metrics.
+- Confusion matrix and feature importance visualizations.
+- Interactive Streamlit dashboard.
+- SQL schema and analytical queries.
+- Prediction of hypothetical machine readings.
+
+## Technology Stack
+
+| Technology   | Purpose               |
+| ------------ | --------------------- |
+| Python       | Core programming      |
+| Pandas       | Data processing       |
+| NumPy        | Numerical operations  |
+| Scikit-learn | Machine learning      |
+| Streamlit    | Interactive dashboard |
+| Matplotlib   | Visualizations        |
+| SQL          | Data analytics        |
+| Joblib       | Model serialization   |
+
+## Project Structure
 
 ```text
 industrial-predictive-maintenance/
+│
+├── data/
+├── models/
+├── reports/
+├── sql/
+│   ├── schema.sql
+│   └── analysis_queries.sql
+│
 ├── app.py
 ├── generate_data.py
 ├── train_model.py
 ├── requirements.txt
-├── README.md
-├── data/
-│   └── .gitkeep
-├── models/
-│   └── .gitkeep
-├── reports/
-│   └── .gitkeep
-└── sql/
-    ├── schema.sql
-    └── analysis_queries.sql
+└── README.md
 ```
 
-## Quick start
+## Machine Learning Workflow
 
-Use Python 3.10 or 3.11 recommended.
+1. Generate industrial sensor data.
+2. Clean and preprocess the dataset.
+3. Separate input features and target variable.
+4. Split data into training and testing sets.
+5. Train a Random Forest classification model.
+6. Evaluate the model using classification metrics.
+7. Save the trained model and evaluation reports.
+8. Display results through an interactive dashboard.
 
-### 1. Create and activate a virtual environment
+## Model Information
 
-Windows PowerShell:
+**Algorithm:** Random Forest Classifier
 
-```powershell
-python -m venv .venv
-.venv\\Scripts\\Activate.ps1
-```
+**Target Variable:** Failure
 
-macOS/Linux:
+- 0 = No failure
+- 1 = Failure
+
+**Input Features:**
+
+- Air temperature
+- Process temperature
+- Rotational speed
+- Torque
+- Tool wear
+- Machine type
+
+**Evaluation Metrics:**
+
+- Precision
+- Recall
+- F1-score
+- ROC-AUC
+- Confusion Matrix
+
+Recall is particularly important in predictive maintenance because missed failures can have significant consequences.
+
+## Installation and Setup
+
+### 1. Clone the repository
 
 ```bash
-python3 -m venv .venv
+git clone https://github.com/Varnittomar/industrial-predictive-maintenance.git
+
+cd industrial-predictive-maintenance
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it:
+
+Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Linux/macOS:
+
+```bash
 source .venv/bin/activate
 ```
 
-### 2. Install packages
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Generate demo data
+### 4. Generate the dataset
 
 ```bash
 python generate_data.py
 ```
 
-This creates `data/machine_sensor_data.csv`.
-
-### 4. Train and evaluate the model
+### 5. Train and evaluate the model
 
 ```bash
 python train_model.py
 ```
 
-Outputs:
+### 6. Launch the dashboard
+
+```bash
+streamlit run app.py
+```
+
+## Generated Outputs
+
+The pipeline generates:
+
+- `data/machine_sensor_data.csv`
 - `models/failure_pipeline.joblib`
 - `reports/metrics.json`
 - `reports/classification_report.txt`
 - `reports/confusion_matrix.png`
 - `reports/feature_importance.png`
 
-### 5. Launch the dashboard
+## Limitations and Future Improvements
 
-```bash
-streamlit run app.py
-```
+- Replace synthetic data with a documented public industrial dataset.
+- Improve model generalization and validation.
+- Add automated unit and integration tests.
+- Introduce continuous integration using GitHub Actions.
+- Improve model explainability.
+- Add model monitoring and drift detection.
+- Explore deployment and real-time sensor integration.
 
-The dashboard opens in your browser. It shows dataset summaries, failure rates, sensor distributions, model metrics, and a form for scoring a hypothetical machine reading.
+## Contributing
 
-## Model approach
+Contributions, suggestions, bug reports, and improvements are welcome.
 
-- **Target:** `failure` (0 = no failure, 1 = failure)
-- **Features:** `air_temperature_k`, `process_temperature_k`, `rotational_speed_rpm`, `torque_nm`, `tool_wear_min`, `machine_type`
-- **Model:** preprocessing pipeline (median imputation + one-hot encoding) and Random Forest classifier
-- **Validation:** stratified train/test split with fixed random seed
-- **Metrics:** precision, recall, F1-score, ROC-AUC, confusion matrix
+1. Fork this repository.
+2. Create a new branch.
+3. Make your changes.
+4. Test your changes.
+5. Submit a Pull Request with a clear description.
 
-In maintenance use cases, false negatives can be costly because a failure is missed. Do not select a model based only on accuracy; discuss recall, precision, and the trade-off with maintenance teams.
+Please open an issue before making major changes.
 
-## Use real data for a stronger portfolio
+## Author
 
-Replace the generated CSV with a properly licensed public predictive-maintenance dataset. Keep the same column names or update `FEATURES` in `train_model.py` and `app.py`. Document the source, license, data limitations, and any preprocessing. Do not claim real operational savings or production readiness without evidence.
+**Varnit Tomar**
 
-## GitHub upload
+GitHub: [@Varnittomar](https://github.com/Varnittomar)
 
-```bash
-git init
-git add .
-git commit -m "Build industrial predictive maintenance analytics project"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/industrial-predictive-maintenance.git
-git push -u origin main
-```
 
-Create the empty repository on GitHub first. Replace `YOUR-USERNAME` with your GitHub username.
+If you find this project useful, consider giving it a star!
 
-## Interview talking points
-
-1. Why is recall important when detecting rare machine failures?
-2. Why use a preprocessing pipeline rather than manually encoding categories?
-3. Why report F1-score and ROC-AUC in addition to accuracy?
-4. How would you prevent data leakage if records were collected over time?
-5. How would you monitor model drift and validate predictions before real deployment?
-
-## Limitations
-
-This is an educational prototype. It is not connected to real equipment, does not issue maintenance instructions, and is not a validated safety-critical system.
+**Disclaimer:** This project is an educational prototype and is not validated for safety-critical or real-world industrial deployment.
